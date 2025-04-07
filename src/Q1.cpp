@@ -8,7 +8,6 @@ string latex(int n, int c = 1) {
         return to_string(c);
     else
         return to_string(c) + "+\\frac{" + latex(n - 1, c * 2) + "}{" + latex(n - 1, c * 2 + 1) + "}";
-
 }
 
 int main() {
