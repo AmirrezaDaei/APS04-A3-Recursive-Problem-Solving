@@ -3,7 +3,7 @@
 #include <sstream>
 using namespace std;
 
-void getData(int n, vector<vector<int>> &vec) {
+void getData(int n, vector<vector<int>> &houseData) {
     string line;
     int num;
     vector<int> row, money;
@@ -11,21 +11,30 @@ void getData(int n, vector<vector<int>> &vec) {
         row.clear();
         getline(cin, line);
         stringstream ss(line);
-        while(ss >> num) {
+        while(ss >> num)
             row.push_back(num);
-        }
-        vec.push_back(row);
+        houseData.push_back(row);
     }
     for(int i = 0; i < n; i++)
         money.push_back(0);
-    vec.push_back(money);
+    houseData.push_back(money);
+}
+
+int findLeftEidiGirIndex(vector<int> family, int eidiDeh, int index, int eidiGirIndex = -1, int eidiGirAge = 0) {
+    if(index <= 0 || family[index - 1] > eidiDeh)
+        return eidiGirIndex;
+    if(family[index - 1] > eidiGirAge) {
+        eidiGirIndex = index - 1;
+        eidiGirAge = family[index - 1];
+    }
+    return findLeftEidiGirIndex(family, eidiDeh, index - 1, eidiGirIndex, eidiGirAge);
 }
 
 int main() {
     string line;
     getline(cin, line);
     int n = stoi(line);
-    vector<vector<int>> data;  
-    getData(n, data);
+    vector<vector<int>> houseFerfer;
+    getData(n, houseFerfer);
     return 0;
 }
