@@ -58,6 +58,12 @@ void solveHouseFerfersEidiProblem(vector<vector<int>>& houseFerfer, int eidiDehI
     solveHouseFerfersEidiProblem(houseFerfer, eidiDehIndex + 1);
 }
 
+void printMoneys(vector<vector<int>> houseFerfer) {
+    cout << houseFerfer[2][0];
+    for(int i = 1; i < houseFerfer[2].size(); i++)
+        cout << " " << houseFerfer[2][i];
+}
+
 int main() {
     string line;
     getline(cin, line);
@@ -65,5 +71,6 @@ int main() {
     vector<vector<int>> houseFerfer;
     getData(n, houseFerfer);
     solveHouseFerfersEidiProblem(houseFerfer);
+    printMoneys(houseFerfer);
     return 0;
 }
