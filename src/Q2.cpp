@@ -30,6 +30,16 @@ int findLeftEidiGirIndex(vector<int> family, int eidiDeh, int index, int eidiGir
     return findLeftEidiGirIndex(family, eidiDeh, index - 1, eidiGirIndex, eidiGirAge);
 }
 
+int findRightEidiGirIndex(vector<int> family, int eidiDeh, int index, int eidiGirIndex = -1, int eidiGirAge = 0) {
+    if(index > family.size() || family[index + 1] > eidiDeh)
+        return eidiGirIndex;
+    if(family[index + 1] > eidiGirAge) {
+        eidiGirIndex = index + 1;
+        eidiGirAge = family[index + 1];
+    }
+    return findRightEidiGirIndex(family, eidiDeh, index + 1, eidiGirIndex, eidiGirAge);
+}
+
 int main() {
     string line;
     getline(cin, line);
