@@ -40,11 +40,30 @@ int findRightEidiGirIndex(const vector<int>& familyAge, int eidiDehAge, int eidi
     return findRightEidiGirIndex(familyAge, eidiDehAge, eidiDehIndex + 1, eidiGirIndex, eidiGirAge);
 }
 
+void solveHouseFerfersEidiProblem(vector<vector<int>>& houseFerfer, int eidiDehIndex = 0) {
+    if(eidiDehIndex >= houseFerfer[0].size())
+    return;
+    int leftEidiGirIndex = findLeftEidiGirIndex(houseFerfer[0], houseFerfer[0][eidiDehIndex], eidiDehIndex);
+    int rightEidiGirIndex = findRightEidiGirIndex(houseFerfer[0], houseFerfer[0][eidiDehIndex], eidiDehIndex);
+    if(leftEidiGirIndex == -1 && rightEidiGirIndex == -1)
+        houseFerfer[2][eidiDehIndex] += houseFerfer[1][eidiDehIndex];
+    else if(leftEidiGirIndex != -1 && rightEidiGirIndex == -1)
+        houseFerfer[2][leftEidiGirIndex] += houseFerfer[1][eidiDehIndex];
+    else if(leftEidiGirIndex == -1 && rightEidiGirIndex != -1)
+        houseFerfer[2][rightEidiGirIndex] += houseFerfer[1][eidiDehIndex];
+    else if(leftEidiGirIndex != -1 && rightEidiGirIndex != -1) {
+        houseFerfer[2][rightEidiGirIndex] += houseFerfer[1][eidiDehIndex] / 2;
+        houseFerfer[2][leftEidiGirIndex] += houseFerfer[1][eidiDehIndex] / 2;
+    }
+    solveHouseFerfersEidiProblem(houseFerfer, eidiDehIndex + 1);
+}
+
 int main() {
     string line;
     getline(cin, line);
     int n = stoi(line);
     vector<vector<int>> houseFerfer;
     getData(n, houseFerfer);
+    solveHouseFerfersEidiProblem(houseFerfer);
     return 0;
 }
