@@ -20,24 +20,24 @@ void getData(int n, vector<vector<int>> &houseData) {
     houseData.push_back(money);
 }
 
-int findLeftEidiGirIndex(vector<int> family, int eidiDeh, int index, int eidiGirIndex = -1, int eidiGirAge = 0) {
-    if(index <= 0 || family[index - 1] > eidiDeh)
+int findLeftEidiGirIndex(const vector<int>& familyAge, int eidiDehAge, int eidiDehIndex, int eidiGirIndex = -1, int eidiGirAge = 0) {
+    if(eidiDehIndex <= 0 || familyAge[eidiDehIndex - 1] > eidiDehAge)
         return eidiGirIndex;
-    if(family[index - 1] > eidiGirAge) {
-        eidiGirIndex = index - 1;
-        eidiGirAge = family[index - 1];
+    if(familyAge[eidiDehIndex - 1] > eidiGirAge) {
+        eidiGirIndex = eidiDehIndex - 1;
+        eidiGirAge = familyAge[eidiDehIndex - 1];
     }
-    return findLeftEidiGirIndex(family, eidiDeh, index - 1, eidiGirIndex, eidiGirAge);
+    return findLeftEidiGirIndex(familyAge, eidiDehAge, eidiDehIndex - 1, eidiGirIndex, eidiGirAge);
 }
 
-int findRightEidiGirIndex(vector<int> family, int eidiDeh, int index, int eidiGirIndex = -1, int eidiGirAge = 0) {
-    if(index > family.size() || family[index + 1] > eidiDeh)
+int findRightEidiGirIndex(const vector<int>& familyAge, int eidiDehAge, int eidiDehIndex, int eidiGirIndex = -1, int eidiGirAge = 0) {
+    if(eidiDehIndex > familyAge.size() || familyAge[eidiDehIndex + 1] > eidiDehAge)
         return eidiGirIndex;
-    if(family[index + 1] > eidiGirAge) {
-        eidiGirIndex = index + 1;
-        eidiGirAge = family[index + 1];
+    if(familyAge[eidiDehIndex + 1] > eidiGirAge) {
+        eidiGirIndex = eidiDehIndex + 1;
+        eidiGirAge = familyAge[eidiDehIndex + 1];
     }
-    return findRightEidiGirIndex(family, eidiDeh, index + 1, eidiGirIndex, eidiGirAge);
+    return findRightEidiGirIndex(familyAge, eidiDehAge, eidiDehIndex + 1, eidiGirIndex, eidiGirAge);
 }
 
 int main() {
