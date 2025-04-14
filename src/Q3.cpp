@@ -23,13 +23,13 @@ void getData(vector<Food>& foods, int& n, int& x, int& l, int& r) {
 
 double cartPrice(vector<Food> cart, int index = 0, int sum = 0) {
     if(index == cart.size())
-        return sum * 1.1;
+        return sum;
     sum += cart[index].price;
     return cartPrice(cart, index + 1, sum);
 }
 
 bool isCartValid(double price, int x, int l, int r) {
-    if(price > l && price < r * (100.0 / x))
+    if(price * 1.1 > l && price * 1.1 < r * (100.0 / x))
         return true;
     return false;
 }
