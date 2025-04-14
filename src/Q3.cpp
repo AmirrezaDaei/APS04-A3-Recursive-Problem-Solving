@@ -4,6 +4,7 @@
 using namespace std;
 
 struct Food {
+    int number;
     string name;
     int price;
 };
@@ -21,7 +22,7 @@ void getData(vector<Food>& foods, int& n, int& x, int& l, int& r) {
     }
 }
 
-double cartPrice(vector<Food> cart, int index = 0, int sum = 0) {
+double cartPrice(const vector<Food>& cart, int index = 0, int sum = 0) {
     if(index == cart.size())
         return sum;
     sum += cart[index].price;
@@ -33,6 +34,8 @@ bool isCartValid(double price, int x, int l, int r) {
         return true;
     return false;
 }
+
+
 
 int main() {  
     int n, x, l, r;
