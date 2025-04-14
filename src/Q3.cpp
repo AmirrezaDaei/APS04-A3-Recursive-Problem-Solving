@@ -28,11 +28,16 @@ double cartPrice(vector<Food> cart, int index = 0, int sum = 0) {
     return cartPrice(cart, index + 1, sum);
 }
 
+bool isCartValid(double price, int x, int l, int r) {
+    if(price > l && price < r * (100.0 / x))
+        return true;
+    return false;
+}
+
 int main() {  
     int n, x, l, r;
-    vector<Food> foods;
+    vector<Food> foods, cart, bestCart;
     getData(foods, n, x, l, r);
-    cout << cartPrice(foods);
-    // solve(foods, l, r * (100 / x));
+    cout << cartPrice(bestCart);
     return 0;
 }
