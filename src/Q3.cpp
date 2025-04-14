@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <sstream>
+#include <algorithm>
 using namespace std;
 
 struct Food {
@@ -18,6 +19,7 @@ void getData(vector<Food>& foods, int& n, int& x, int& l, int& r) {
         getline(cin, line);
         istringstream ss(line);
         ss >> food.name >> food.price;
+        food.number = i + 1;
         foods.push_back(food);
     }
 }
@@ -35,12 +37,17 @@ bool isCartValid(double price, int x, int l, int r) {
     return false;
 }
 
-
+void sortFoods(vector<Food>& foods, int flag = 0) {
+    if(flag == 0)
+        sort(foods.begin(), foods.end(), [](Food &food1, Food &food2) {return food1.price > food2.price;});
+    else if(flag == 1)
+        sort(foods.begin(), foods.end(), [](Food &food1, Food &food2) {return food1.price < food2.price;});
+}
 
 int main() {  
     int n, x, l, r;
     vector<Food> foods, cart, bestCart;
     getData(foods, n, x, l, r);
-    cout << cartPrice(bestCart);
+    sortFood(foods, 1);
     return 0;
 }
