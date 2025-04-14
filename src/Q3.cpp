@@ -4,6 +4,11 @@
 #include <algorithm>
 using namespace std;
 
+enum sortValue {
+    number,
+    price
+};
+
 struct Food {
     int number;
     string name;
@@ -37,17 +42,38 @@ bool isCartValid(double price, int x, int l, int r) {
     return false;
 }
 
-void sortFoods(vector<Food>& foods, int flag = 0) {
-    if(flag == 0)
+void sortFoods(vector<Food>& foods, sortValue flag) {
+    if(flag == price)
         sort(foods.begin(), foods.end(), [](Food &food1, Food &food2) {return food1.price > food2.price;});
-    else if(flag == 1)
-        sort(foods.begin(), foods.end(), [](Food &food1, Food &food2) {return food1.price < food2.price;});
+    else if(flag == number)
+        sort(foods.begin(), foods.end(), [](Food &food1, Food &food2) {return food1.number < food2.number;});
+}
+
+void printCart(const vector<Food>& cart) {
+    for(Food food : cart)
+        cout << food.name << endl;
+}
+
+void solve(const vector<Food>& foods, vector<Food>& newCart, vector<Food>& bestCart, int x, int l, int r,  int i = 0) {
+    if(i == foods.size()) {
+        if(cartPrice(newCart) > cartPrice(bestCart) && isCartValid(cartPrice(newCart), x, l, r)) {
+            bestCart = newCart;
+        }
+        return;
+    }
+    newCart.push_back(foods[i]);
+    solve(foods, newCart, bestCart, x, l, r, i + 1);
+    newCart.pop_back();
+    solve(foods, newCart, bestCart, x, l, r, i + 1);
 }
 
 int main() {  
     int n, x, l, r;
     vector<Food> foods, cart, bestCart;
     getData(foods, n, x, l, r);
-    sortFood(foods, 1);
+    sortFoods(foods, price);
+    solve(foods, cart, bestCart, x, l, r);
+    sortFoods(bestCart, number);
+    printCart(bestCart);
     return 0;
 }
